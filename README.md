@@ -1,11 +1,64 @@
 # GITutor Lesson 5 (Debugging): Fix Off-by-One Loop Range and Resetting Accumulator
 
-## Task
-Fix `src/sum_inclusive.py` where `range(1, n)` stops before `n` and `total = 0` is accidentally reset inside the loop body.
+**Topic:** For Loops · **Difficulty:** Beginner · **Language:** Python 3  
+**Learning Objective:** Fix `range(...)` boundary off-by-one bugs and initialize accumulators outside the loop body.
+
+---
+
+## Your Task
+Inspect and fix `src/sum_inclusive.py` where `range(1, n)` stops before `n` and `total = 0` is accidentally reset inside the loop body.
 `sum_inclusive(n)` should return `1 + 2 + ... + n` (and `0` if `n <= 0`).
 
-## Run Tests Locally
+> **Rules:** Do not hard-code test outputs, and do not modify files in `tests/` or `.github/workflows/`.
+
+---
+
+## Repository Structure
+- `src/sum_inclusive.py` — Buggy starter file to debug and fix.
+- `tests/test_sum_inclusive.py` — Automated `pytest` checks (`test_sums_through_n_inclusive`, `test_handles_n_equals_one`).
+- `pytest.ini` — Pytest configuration.
+- `.github/workflows/gitutor-report-results.yml` — Runs `pytest` on push and reports verified results to GITutor.
+
+---
+
+## Step-by-Step Instructions
+
+### 1. Prerequisites
+- **Python 3.10+** and **Git** installed on your computer.
+- Your **GitHub username** linked in your GITutor **Profile** (or via **Connect GitHub**) so automated results are attributed to your account.
+
+### 2. Clone the Repository
+```bash
+git clone https://github.com/Zephyrdoestech/gitutor-ex-05-for-loops-debug.git
+cd gitutor-ex-05-for-loops-debug
+```
+
+### 3. Fix the Bug
+Open `src/sum_inclusive.py` in your editor and fix `sum_inclusive(n)`.
+
+### 4. Run Automated Tests Locally
 ```bash
 python -m pip install pytest
-python -m pytest -q
+python -m pytest -v
 ```
+Confirm all tests in `tests/test_sum_inclusive.py` pass before committing.
+
+### 5. Commit & Push Your Work
+```bash
+git status
+git add src/sum_inclusive.py
+git commit -m "Complete Lesson 5 (debug)"
+git push origin main
+```
+
+### 6. Verify Your Result in GITutor
+1. Open the **Actions** tab in this repository on GitHub and confirm the **GITutor Exercise Grading** workflow passes.
+2. Return to GITutor (**Roadmap**, **Lesson Workspace**, or **Learner Records**) to view your verified `PASSED` submission.
+3. Both the **Coding** and **Debugging** exercises for Lesson 5 must pass to reach `100%` and unlock Lesson 6.
+
+---
+
+## Troubleshooting
+- **`python` not recognized on Windows:** Try `py -m pip install pytest` and `py -m pytest -v`.
+- **Results not showing in GITutor:** Verify your GitHub username in GITutor **Profile** matches the GitHub account that pushed the commit.
+- **Tests fail on GitHub Actions after passing locally:** Make sure you did not edit `tests/` or `.github/workflows/` and that you committed and pushed `src/sum_inclusive.py`.
